@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* TrinityByte Color Palette */
+  --neon-noir: #1A1A1A;
+  --cyber-lime: #C4FF4D;
+  --vapor-violet: #BA8CFF;
+  --grid-gray: #4D4D4D;
+  
+  /* Theme Colors */
+  --background: var(--neon-noir);
+  --foreground: #ffffff;
+  --muted: var(--grid-gray);
+  --accent: var(--cyber-lime);
+  --secondary: var(--vapor-violet);
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--cyber-lime) 0%, var(--vapor-violet) 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--vapor-violet) 0%, var(--cyber-lime) 100%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-secondary: var(--secondary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--neon-noir);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--grid-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyber-lime);
+}
+
+/* Selection colors */
+::selection {
+  background: var(--cyber-lime);
+  color: var(--neon-noir);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--cyber-lime);
+  outline-offset: 2px;
+}
+
+/* Utility classes */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: var(--gradient-primary);
+}
+
+.glass-effect {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(196, 255, 77, 0.1);
 }
